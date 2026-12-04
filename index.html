@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8"><title>Service pulse · Operations</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="Northstar home"><span class="brand-mark">n</span><span>northstar</span></a>
+      <div class="rail-label">WORKSPACE</div>
+      <a class="nav-item" href="#"><span class="nav-icon">▦</span>Overview</a>
+      <a class="nav-item active" href="#"><span class="nav-icon">◷</span>Service usage</a>
+      <a class="nav-item" href="#"><span class="nav-icon">⌁</span>Incidents</a>
+      <div class="rail-bottom"><span class="avatar">OP</span><span><b>Operations</b><small>Team workspace</small></span><span class="dots">•••</span></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="crumb">Operations <span>/</span> Service usage</div><div class="top-right"><span class="live"><i></i> Data current through <b id="updated-date">—</b></span><span class="avatar small">OP</span></div></header>
+      <section class="content">
+        <div class="heading-row"><div><div class="eyebrow">DAILY OPERATIONS</div><h1>Service usage</h1><p class="subtitle">A clear read on reliability, latency, and spend across your services.</p></div><button id="refresh" class="icon-button" aria-label="Refresh data" title="Refresh data">↻</button></div>
+        <div class="toolbar">
+          <label class="control service-control"><span>Service</span><select id="service"><option value="">All services</option></select></label>
+          <label class="control date-control"><span>From</span><input type="date" id="start"></label>
+          <label class="control date-control"><span>To</span><input type="date" id="end"></label>
+          <label class="control search-control"><span>Search</span><span class="searchbox">⌕ <input id="query" type="search" placeholder="Service or region" aria-label="Search service or region"></span></label>
+          <button id="reset" class="reset">Reset</button>
+          <span class="period-note" id="period-note"></span>
+        </div>
+        <div id="error" class="error-banner" role="alert" hidden></div>
+        <div id="quality" class="quality-banner" hidden></div>
+        <section class="metrics" aria-label="Key metrics">
+          <article class="metric-card"><div class="metric-top"><span>Requests</span><span class="metric-icon violet">↗</span></div><div class="metric-value" id="requests">—</div><div class="metric-foot"><span class="metric-context">Across selected period</span><span class="metric-tag" id="records">—</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Error rate</span><span class="metric-icon amber">!</span></div><div class="metric-value" id="error-rate">—</div><div class="metric-foot"><span class="metric-context">Errors / requests</span><span class="metric-tag" id="error-count">—</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Avg. p95 latency</span><span class="metric-icon blue">◷</span></div><div class="metric-value" id="latency">—</div><div class="metric-foot"><span class="metric-context">Mean of daily p95 samples</span><span class="metric-tag" id="latency-samples">—</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Tracked spend</span><span class="metric-icon green">$</span></div><div class="metric-value" id="spend">—</div><div class="metric-foot"><span class="metric-context">Positive cost entries</span><span class="metric-tag">USD</span></div></article>
+        </section>
+        <section class="insight" id="insight" hidden><span class="insight-mark">↗</span><div><div class="insight-title">Worth a look</div><p id="insight-copy"></p></div><span class="insight-period">Last 7 days vs prior 7</span></section>
+        <section class="main-grid">
+          <article class="panel trend-panel"><div class="panel-head"><div><h2>Reliability trend</h2><p>Daily error rate across the selected services</p></div><span class="chart-legend"><i></i>Error rate</span></div><div class="chart-wrap"><div id="chart" class="chart" role="img" aria-label="Daily error rate chart"></div></div><div class="chart-axis"><span id="axis-start">—</span><span>Daily error rate</span><span id="axis-end">—</span></div></article>
+          <article class="panel breakdown-panel"><div class="panel-head"><div><h2>Service breakdown</h2><p>Sorted by error rate</p></div><span class="table-count" id="service-count">—</span></div><div class="table-scroll"><table><thead><tr><th>Service</th><th>Error rate</th><th>p95 latency</th><th>Spend</th></tr></thead><tbody id="service-rows"></tbody></table></div><div class="table-foot">Latency averages exclude days without a recorded value.</div></article>
+        </section>
+        <footer class="footer"><span><i class="footer-dot"></i>All systems reporting</span><span>Usage data · Oct 2026</span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
